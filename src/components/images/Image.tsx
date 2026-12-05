@@ -1,9 +1,9 @@
 import clsx from 'clsx';
 import NextImage from 'next/image';
 import * as React from 'react';
-import Lightbox from 'react-image-lightbox';
+import Lightbox from 'yet-another-react-lightbox';
 
-import 'react-image-lightbox/style.css';
+import 'yet-another-react-lightbox/styles.css';
 
 type ImageType = {
   url: string;
@@ -72,7 +72,16 @@ export default function Image({
         </div>
       </div>
       {isOpen && (
-        <Lightbox mainSrc={url} onCloseRequest={() => setIsOpen(false)} />
+        <Lightbox
+          open
+          close={() => setIsOpen(false)}
+          slides={[{ src: url, alt }]}
+          carousel={{ finite: true }}
+          render={{
+            buttonPrev: () => null,
+            buttonNext: () => null,
+          }}
+        />
       )}
     </figure>
   );
